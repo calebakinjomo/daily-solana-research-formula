@@ -12,5 +12,9 @@ const ENTRY =
   "4) LOG: append JSONL to SQLite; weekly review Sun 18:00. " +
   "FAILSAFE: 3 retries w/ backoff, use cached data if API down, alert #ops after 2 failed runs.";
 
+if (ENTRY.length < 1 || ENTRY.length > 600) {
+  throw new Error(`ENTRY length ${ENTRY.length} out of range (1-600 chars)`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
